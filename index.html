@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jumia Careers | Apply & Pay</title>
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* -------------------- GLOBAL RESET & VARIABLES -------------------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    :root {
+      --jumia-orange: #f68b1e;
+      --jumia-dark: #282828;
+      --jumia-gray: #f5f5f5;
+      --jumia-light-gray: #e9e9e9;
+      --white: #ffffff;
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+      --radius-md: 12px;
+      --radius-lg: 24px;
+    }
+
+    body {
+      background: #fafafa;
+      color: var(--jumia-dark);
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* -------------------- MAIN CONTAINER -------------------- */
+    .career-container {
+      max-width: 1200px;
+      width: 100%;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* -------------------- HEADER -------------------- */
+    .career-header {
+      background: var(--jumia-orange);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-area i {
+      font-size: 2rem;
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.5rem;
+      border-radius: 10px;
+    }
+
+    .logo-area h1 {
+      color: var(--white);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-area span {
+      font-weight: 300;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .header-badge {
+      background: var(--white);
+      color: var(--jumia-orange);
+      font-weight: 600;
+      padding: 0.5rem 1.2rem;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-badge i {
+      font-size: 1rem;
+    }
+
+    /* -------------------- HERO / JOB INFO -------------------- */
+    .job-hero {
+      background: linear-gradient(135deg, #fff6ee 0%, #ffffff 100%);
+      padding: 2rem 2rem 1.5rem 2rem;
+      border-bottom: 1px solid var(--jumia-light-gray);
+    }
+
+    .job-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .job-title h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--jumia-dark);
+    }
+
+    .job-tag {
+      background: var(--jumia-orange);
+      color: var(--white);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.3rem 0.9rem;
+      border-radius: 30px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 0.75rem;
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    .job-meta i {
+      color: var(--jumia-orange);
+      margin-right: 0.4rem;
+      width: 1.1rem;
+    }
+
+    /* -------------------- MAIN CONTENT: TWO COLUMNS -------------------- */
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+      padding: 2rem;
+    }
+
+    /* ----- LEFT: JOB DETAILS & FORM ----- */
+    .job-details-section {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8rem;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--jumia-dark);
+    }
+
+    .section-title i {
+      color: var(--jumia-orange);
+    }
+
+    .job-description {
+      background: var(--jumia-gray);
+      padding: 1.25rem;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      color: #3d3d3d;
+    }
+
+    .job-description ul {
+      margin-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .job-description li {
+      margin-bottom: 0.3rem;
+    }
+
+    /* ----- APPLICATION FORM ----- */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--jumia-light-gray);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #333;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .form-group label i {
+      color: var(--jumia-orange);
+      font-size: 0.8rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 0.7rem 1rem;
+      border: 1.5px solid var(--jumia-light-gray);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      transition: border 0.2s, box-shadow 0.2s;
+      background: var(--white);
+      width: 100%;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--jumia-orange);
+      box-shadow: 0 0 0 3px rgba(246, 139, 30, 0.15);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .full-width {
+      grid-column: span 2;
+    }
+
+    /* ----- PAYMENT BOX (RIGHT SIDEBAR) ----- */
+    .payment-sidebar {
+      background: var(--white);
+      border: 1px solid var(--jumia-light-gray);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      height: fit-content;
+      position: sticky;
+      top: 1rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .payment-sidebar h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .payment-sidebar h3 i {
+      color: var(--jumia-orange);
+    }
+
+    .fee-breakdown {
+      background: var(--jumia-gray);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.6rem;
+      font-size: 0.95rem;
+    }
+
+    .fee-row.total {
+      border-top: 1.5px dashed #ccc;
+      padding-top: 0.7rem;
+      margin-top: 0.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--jumia-dark);
+    }
+
+    .fee-row.total span:last-child {
+      color: var(--jumia-orange);
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .payment-option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      border: 1.5px solid var(--jumia-light-gray);
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--white);
+    }
+
+    .payment-option.selected {
+      border-color: var(--jumia-orange);
+      background: #fff9f2;
+    }
+
+    .payment-option input[type="radio"] {
+      accent-color: var(--jumia-orange);
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    .payment-option label {
+      font-weight: 500;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .payment-option label i {
+      color: var(--jumia-orange);
+      font-size: 1.2rem;
+    }
+
+    .pay-btn {
+      width: 100%;
+      background: var(--jumia-orange);
+      color: var(--white);
+      border: none;
+      padding: 1rem;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      transition: background 0.2s, transform 0.1s;
+      box-shadow: 0 6px 14px rgba(246, 139, 30, 0.3);
+    }
+
+    .pay-btn:hover {
+      background: #e07a14;
+    }
+
+    .pay-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secure-note {
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: #777;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+
+    .secure-note i {
+      color: #27ae60;
+    }
+
+    /* -------------------- MODAL (payment confirmation) -------------------- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-card {
+      background: var(--white);
+      max-width: 440px;
+      width: 90%;
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-card .icon-circle {
+      width: 70px;
+      height: 70px;
+      background: #e8f5e9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.2rem;
+    }
+
+    .modal-card .icon-circle i {
+      font-size: 2.5rem;
+      color: #2e7d32;
+    }
+
+    .modal-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-card p {
+      color: #555;
+      margin-bottom: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .modal-card button {
+      background: var(--jumia-orange);
+      color: var(--white);
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .modal-card button:hover {
+      background: #e07a14;
+    }
+
+    /* -------------------- RESPONSIVE BREAKPOINTS -------------------- */
+    @media (max-width: 900px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .payment-sidebar {
+        position: static;
+      }
+
+      .career-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 0.75rem;
+      }
+
+      .career-container {
+        border-radius: var(--radius-md);
+      }
+
+      .career-header {
+        padding: 1rem 1.25rem;
+      }
+
+      .logo-area h1 {
+        font-size: 1.5rem;
+      }
+
+      .job-hero {
+        padding: 1.5rem 1.25rem 1rem;
+      }
+
+      .job-title h2 {
+        font-size: 1.5rem;
+      }
+
+      .content-grid {
+        padding: 1.25rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .full-width {
+        grid-column: span 1;
+      }
+
+      .job-meta {
+        gap: 0.8rem;
+        font-size: 0.85rem;
+      }
+
+      .payment-sidebar {
+        padding: 1.25rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .job-title {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .pay-btn {
+        font-size: 1rem;
+        padding: 0.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="career-container">
+  <!-- HEADER -->
+  <header class="career-header">
+    <div class="logo-area">
+      <i class="fas fa-briefcase"></i>
+      <div>
+        <h1>Jumia Careers</h1>
+        <span>Join the leading e-commerce team</span>
+      </div>
+    </div>
+    <div class="header-badge">
+      <i class="fas fa-shield-alt"></i> Application fee required
+    </div>
+  </header>
+
+  <!-- JOB HERO -->
+  <div class="job-hero">
+    <div class="job-title">
+      <h2>Operations Manager</h2>
+      <span class="job-tag">Full-time</span>
+    </div>
+    <div class="job-meta">
+      <span><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</span>
+      <span><i class="fas fa-clock"></i> Posted 2 days ago</span>
+      <span><i class="fas fa-users"></i> 12 applicants</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="content-grid">
+    <!-- LEFT COLUMN: JOB DETAILS + FORM -->
+    <div class="job-details-section">
+      <!-- JOB DESCRIPTION -->
+      <div>
+        <div class="section-title">
+          <i class="fas fa-file-alt"></i> Job Description
+        </div>
+        <div class="job-description">
+          <p>We are looking for a results-driven Operations Manager to oversee our logistics and warehouse operations. You will be responsible for optimizing processes, managing teams, and ensuring seamless delivery across Nigeria.</p>
+          <ul>
+            <li>Lead a team of 20+ warehouse associates and supervisors.</li>
+            <li>Optimize inventory management and order fulfillment workflows.</li>
+            <li>Collaborate with cross-functional teams to improve delivery times.</li>
+            <li>Ensure compliance with safety and quality standards.</li>
+            <li>Analyze operational data to drive continuous improvement.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- APPLICATION FORM -->
+      <div class="form-card">
+        <div class="section-title" style="margin-bottom: 1.2rem;">
+          <i class="fas fa-user-edit"></i> Apply for this position
+        </div>
+        <form id="applicationForm" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-user"></i> Full name</label>
+              <input type="text" id="fullName" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-envelope"></i> Email</label>
+              <input type="email" id="email" placeholder="john@example.com" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label><i class="fas fa-phone"></i> Phone</label>
+              <input type="tel" id="phone" placeholder="+234 800 123 4567" required>
+            </div>
+            <div class="form-group">
+              <label><i class="fas fa-briefcase"></i> Experience (years)</label>
+              <select id="experience" required>
+                <option value="" disabled selected>Select</option>
+                <option value="0-1">0–1 years</option>
+                <option value="2-4">2–4 years</option>
+                <option value="5-7">5–7 years</option>
+                <option value="8+">8+ years</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label><i class="fas fa-file-pdf"></i> Resume / CV (PDF, DOCX)</label>
+            <input type="file" id="resume" accept=".pdf,.doc,.docx" required>
+          </div>
+          <div class="form-group full-width">
+            <label><i class="fas fa-comment"></i> Cover letter (optional)</label>
+            <textarea id="coverLetter" placeholder="Tell us why you're a great fit..."></textarea>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: PAYMENT SIDEBAR -->
+    <aside class="payment-sidebar">
+      <h3><i class="fas fa-credit-card"></i> Application Fee</h3>
+      <div class="fee-breakdown">
+        <div class="fee-row">
+          <span>Application processing</span>
+          <span>₦ 2,500</span>
+        </div>
+        <div class="fee-row">
+          <span>Platform service fee</span>
+          <span>₦ 500</span>
+        </div>
+        <div class="fee-row total">
+          <span>Total</span>
+          <span>₦ 3,000</span>
+        </div>
+      </div>
+
+      <div style="font-size: 0.9rem; font-weight: 600; margin-bottom: 0.8rem;">
+        <i class="fas fa-wallet" style="color: var(--jumia-orange);"></i> Select payment method
+      </div>
+
+      <div class="payment-options" id="paymentOptions">
+        <div class="payment-option selected" onclick="selectPayment(this, 'card')">
+          <input type="radio" name="payment" id="payCard" checked>
+          <label for="payCard"><i class="fas fa-credit-card"></i> Debit / Credit Card</label>
+        </div>
+        <div class="payment-option" onclick="selectPayment(this, 'bank')">
+          <input type="radio" name="payment" id="payBank">
+          <label for="payBank"><i class="fas fa-university"></i> Bank Transfer</label>
+        </div>
+        <div class="payment-option" onclick="selectPayment(this, 'ussd')">
+          <input type="radio" name="payment" id="payUssd">
+          <label for="payUssd"><i class="fas fa-mobile-alt"></i> USSD</label>
+        </div>
+      </div>
+
+      <button class="pay-btn" id="payAndApplyBtn">
+        <i class="fas fa-lock"></i> Pay ₦3,000 & Apply
+      </button>
+
+      <div class="secure-note">
+        <i class="fas fa-shield-alt"></i> Secure payment · 256-bit SSL
+      </div>
+    </aside>
+  </div>
+</div>
+
+<!-- PAYMENT SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-card">
+    <div class="icon-circle">
+      <i class="fas fa-check"></i>
+    </div>
+    <h3>Application Submitted!</h3>
+    <p>Your payment was successful and your application has been received. Our team will review it and get back to you within 5–7 business days.</p>
+    <button onclick="closeModal()">Great, thanks!</button>
+  </div>
+</div>
+
+<script>
+  // ---------- PAYMENT OPTION SELECTION ----------
+  function selectPayment(optionElement, method) {
+    // Remove selected class from all options
+    const options = document.querySelectorAll('.payment-option');
+    options.forEach(opt => opt.classList.remove('selected'));
+    // Add selected to clicked
+    optionElement.classList.add('selected');
+    // Ensure the radio inside is checked
+    const radio = optionElement.querySelector('input[type="radio"]');
+    if (radio) radio.checked = true;
+  }
+
+  // ---------- PAY & APPLY VALIDATION + MODAL ----------
+  const payBtn = document.getElementById('payAndApplyBtn');
+  const form = document.getElementById('applicationForm');
+  const modal = document.getElementById('successModal');
+
+  payBtn.addEventListener('click', function (e) {
+    e.preventDefault();
+
+    // 1. Validate form fields
+    const fullName = document.getElementById('fullName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const experience = document.getElementById('experience').value;
+    const resume = document.getElementById('resume').files.length;
+
+    if (!fullName) {
+      alert('Please enter your full name.');
+      return;
+    }
+    if (!email || !email.includes('@') || !email.includes('.')) {
+      alert('Please enter a valid email address.');
+      return;
+    }
+    if (!phone) {
+      alert('Please enter your phone number.');
+      return;
+    }
+    if (!experience) {
+      alert('Please select your experience level.');
+      return;
+    }
+    if (resume === 0) {
+      alert('Please upload your resume / CV.');
+      return;
+    }
+
+    // 2. Check that a payment method is selected (always one selected by default)
+    const paymentSelected = document.querySelector('input[name="payment"]:checked');
+    if (!
